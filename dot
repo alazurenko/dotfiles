@@ -6,6 +6,42 @@ base="$HOME/.local/state/dotfiles"
 cmd="${1:-status}"
 only="${2:-}"
 
+usage() {
+    cat <<'EOF'
+dot - copy configs from home/ into $HOME without losing live edits
+
+Usage:
+  ./dot [command] [path]
+
+Commands:
+  status [path]  List files that differ (default)
+  diff [path]    Show changes: - is the repo, + is live
+  apply          Install new and updated files, skip drifted ones
+  apply <path>   Install one file even if drifted, after backing it up
+  pull <path>    Copy the live file into the repo
+  help           Show this help
+
+States:
+  new     Not in $HOME yet
+  update  Changed in the repo, untouched in $HOME since the last apply
+  drift   Edited in $HOME, or never installed by dot
+
+Paths are relative to $HOME, with no leading ~/ or home/.
+
+Examples:
+  ./dot diff .gitconfig                  See what changed
+  ./dot pull .config/zed/settings.json   Keep the live version
+  ./dot apply .gitconfig                 Keep the repo version
+
+Notes:
+  - To manage a new file, add it under home/.
+  - Deleting a file from home/ does not delete the live copy.
+  - pull refuses if the repo file has uncommitted changes.
+  - Backups are saved next to the original as <file>.bak.<timestamp>.
+  - apply exits with 1 if it skipped or failed to copy a file.
+EOF
+}
+
 put() {
     mkdir -p "$(dirname "$2")" &&
         cp -p "$1" "$2.tmp.$$" &&
@@ -59,8 +95,9 @@ case "$cmd" in
     status) action=show ;;
     diff) action=differ ;;
     apply) action=apply ;;
-    pull) action=pull; [[ -n "$only" ]] || { echo "usage: dot pull <path>" >&2; exit 2; } ;;
-    *) echo "usage: dot [status|diff|apply|pull] [path]" >&2; exit 2 ;;
+    pull) action=pull; [[ -n "$only" ]] || { echo "usage: ./dot pull <path>" >&2; exit 2; } ;;
+    help | -h | --help) usage; exit ;;
+    *) echo "unknown command: $cmd (try ./dot help)" >&2; exit 2 ;;
 esac
 
 if [[ -n "$only" ]]; then

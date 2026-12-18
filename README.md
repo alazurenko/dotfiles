@@ -22,6 +22,7 @@ overwritten unless you name the file. Paths are relative to `$HOME`.
 ./dot apply        # Install new and updated files, skip files edited live
 ./dot apply <path> # Repo wins; the live file is backed up first
 ./dot pull <path>  # Live wins; review with git diff before committing
+./dot help         # Commands, states and examples
 ```
 
 - To manage a new file, add it under `home/`.
