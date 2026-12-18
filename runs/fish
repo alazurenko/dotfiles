@@ -3,6 +3,7 @@
 brew install fish
 brew install fisher
 brew install eza
+brew install atuin
 
 mkdir -p "$HOME/.config/fish"
 mkdir -p "$HOME/.config/fish/functions"

@@ -25,3 +25,7 @@ end
 if type -q zoxide
     zoxide init --cmd cd fish | source
 end
+
+if status is-interactive; and type -q atuin
+    atuin init fish --disable-up-arrow | source
+end
