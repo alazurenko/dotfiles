@@ -19,7 +19,7 @@ function ws --description "Open a configured Zellij workspace"
         return 1
     end
 
-    set -l session_name (python3 -c '
+    set -l session_name (python3.13 -c '
 import pathlib
 import sys
 import tomllib
@@ -45,7 +45,7 @@ print(workspace.get("session", workspace_name))
         end
     end
 
-    python3 $renderer $workspace_name $config_path $layout_path
+    python3.13 $renderer $workspace_name $config_path $layout_path
     or return 1
 
     zellij --session $session_name --new-session-with-layout $layout_name
