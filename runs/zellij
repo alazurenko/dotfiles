@@ -2,13 +2,7 @@
 
 brew install zellij
 
-mkdir -p "$HOME/.config/zellij"
-mkdir -p "$HOME/.config/zellij/scripts"
-
-cp ./config/zellij/config.kdl "$HOME/.config/zellij/config.kdl"
-cp -R ./config/zellij/scripts/. "$HOME/.config/zellij/scripts/"
-
-chmod +x "$HOME/.config/zellij/scripts/"*.py
+mkdir -p "$HOME/.config"
 
 if [ ! -f "$HOME/.config/workspaces.toml" ]; then
     cp ./config/workspaces/workspaces.toml.example "$HOME/.config/workspaces.toml"

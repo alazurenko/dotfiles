@@ -1,6 +1,3 @@
 #!/usr/bin/env bash
 
 brew install btop
-
-mkdir -p "$HOME/.config/btop"
-cp ./config/btop/btop.conf "$HOME/.config/btop/"

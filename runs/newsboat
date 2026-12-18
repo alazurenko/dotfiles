@@ -7,11 +7,10 @@ mkdir -p "$HOME/.config/newsboat"
 DROPBOX="$HOME/Dropbox/Apps/newsboat"
 
 if [ -d "$DROPBOX" ]; then
-    files=(config urls summarize.conf newsboat-summarize)
+    files=(urls summarize.conf newsboat-summarize)
     for f in "${files[@]}"; do
-        [ -f "$DROPBOX/$f" ] && cp "$DROPBOX/$f" "$HOME/.config/newsboat/$f" && echo "Restored: $f"
+        if [ -f "$DROPBOX/$f" ] && [ ! -e "$HOME/.config/newsboat/$f" ]; then
+            cp "$DROPBOX/$f" "$HOME/.config/newsboat/$f" && echo "Restored: $f"
+        fi
     done
-else
-    cp ./config/newsboat/config "$HOME/.config/newsboat/config"
-    echo "No Dropbox backup found, copied config from dotfiles"
 fi
