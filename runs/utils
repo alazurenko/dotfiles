@@ -11,6 +11,7 @@ brew install ripgrep
 brew install fzf
 brew install tree
 brew install lazygit
+brew install htop
 
 # rest
 brew install zoxide
@@ -19,8 +20,11 @@ brew install gh
 brew install the-unarchiver
 brew install ffmpeg
 brew install pass
+brew install pinentry-mac
 brew install chafa
 brew install sevenzip
 brew install bruno
+brew install blueutil
+brew install tor
 
 brew install python@3.13
