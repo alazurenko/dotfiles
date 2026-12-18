@@ -1,2 +1,6 @@
 [user]
   name            = Andrii Lazurenko
+
+# Work email, kept out of this repo
+[include]
+  path = ~/.gitconfig-work.local

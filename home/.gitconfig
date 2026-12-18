@@ -1,6 +1,3 @@
-[includeIf "gitdir:~/workspace/github.com/"]
-  path = ~/.gitconfig-personal
-
 [includeIf "gitdir:~/projects/personal/"]
   path = ~/.gitconfig-personal
 
@@ -21,16 +18,19 @@
   undo-commit     = reset --soft HEAD^
   d               = diff
   dw              = diff --color-words='[^[:space:]]|([[:alnum:]]|UTF_8_GUARD)+'
-
-[push]
-  autoSetupRemote = true
-
 [core]
-  pager = delta
-
+	excludefiles = ~/.gitignore
+	pager = delta
+[pager]
+	status = false
+[push]
+	autoSetupRemote = true
 [interactive]
-  diffFilter = delta --color-only
-
+	diffFilter = delta --color-only
 [delta]
-  navigate = true
-  side-by-side = true
+	navigate = true
+	side-by-side = true
+
+# Machine-specific settings, kept out of this repo
+[include]
+	path = ~/.gitconfig.local
