@@ -36,3 +36,6 @@ These stay out of the repo:
 - `~/.gitconfig-work.local`: work email
 - `~/.config/fish/secrets.fish`, `~/.config/workspaces.toml`: created from
   examples in `config/` by `./run`
+
+Import the Karabiner rules from Karabiner-Elements -> Complex Modifications.
+Reference values are in `config/karabiner-elements/parameters.txt`.
