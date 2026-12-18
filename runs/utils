@@ -2,7 +2,6 @@
 
 # unix
 brew install tldr
-brew install xclip
 brew install jq
 brew install parallel
 brew install bat
@@ -11,7 +10,6 @@ brew install ripgrep
 brew install fzf
 brew install tree
 brew install lazygit
-brew install htop
 
 # rest
 brew install zoxide
