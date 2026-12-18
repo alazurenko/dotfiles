@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/home"
+
+base="$HOME/.local/state/dotfiles"
+cmd="${1:-status}"
+only="${2:-}"
+
+put() {
+    mkdir -p "$(dirname "$2")" &&
+        cp -p "$1" "$2.tmp.$$" &&
+        mv "$2.tmp.$$" "$2"
+}
+
+state() {
+    if [[ ! -e "$HOME/$1" ]]; then echo new
+    elif cmp -s "$1" "$HOME/$1"; then echo same
+    elif cmp -s "$base/$1" "$HOME/$1"; then echo update
+    else echo drift
+    fi
+}
+
+apply() {
+    local s; s=$(state "$1")
+    if [[ $s == drift ]]; then
+        if [[ -z "$only" ]]; then
+            echo "SKIPPED, edited live: $1" >&2
+            return 1
+        fi
+        put "$HOME/$1" "$HOME/$1.bak.$(date +%Y%m%d%H%M%S)" || return 1
+    fi
+    if [[ $s != same ]]; then
+        put "$1" "$HOME/$1" || return 1
+        echo "$s: $1"
+    fi
+    put "$1" "$base/$1"
+}
+
+pull() {
+    local dirty
+    dirty=$(git status --porcelain -- "$1") || return 1
+    if [[ -n "$dirty" ]]; then
+        echo "commit or discard repo changes first: $1" >&2
+        return 1
+    fi
+    put "$HOME/$1" "$1" && put "$1" "$base/$1"
+}
+
+show() {
+    local s; s=$(state "$1")
+    [[ $s == same ]] || echo "$s: $1"
+}
+
+differ() {
+    [[ ! -e "$HOME/$1" ]] || diff -u "$1" "$HOME/$1" || true
+}
+
+case "$cmd" in
+    status) action=show ;;
+    diff) action=differ ;;
+    apply) action=apply ;;
+    pull) action=pull; [[ -n "$only" ]] || { echo "usage: dot pull <path>" >&2; exit 2; } ;;
+    *) echo "usage: dot [status|diff|apply|pull] [path]" >&2; exit 2 ;;
+esac
+
+if [[ -n "$only" ]]; then
+    [[ -f "$only" ]] || { echo "not managed: $only" >&2; exit 2; }
+    "$action" "$only"
+    exit
+fi
+
+rc=0
+while IFS= read -r f; do
+    "$action" "${f#./}" || rc=1
+done < <(find . -type f ! -name .DS_Store)
+exit "$rc"
