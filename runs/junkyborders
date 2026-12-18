@@ -2,5 +2,3 @@
 
 brew tap FelixKratz/formulae
 brew install borders
-
-cp ./config/junkyborders/bordersrc $HOME/.config/borders

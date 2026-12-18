@@ -1,5 +1,5 @@
 function wsl --description "List configured Zellij workspaces"
-    python3 -c "
+    python3.13 -c "
 import tomllib, pathlib
 p = pathlib.Path.home() / '.config/workspaces.toml'
 if not p.exists():

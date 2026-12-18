@@ -1,5 +1,3 @@
 #!/usr/bin/env bash
 
 brew install ghostty
-
-cp ./config/ghostty/config "$HOME/Library/Application Support/com.mitchellh.ghostty/config"
